@@ -1,0 +1,249 @@
+&qupv3_se0_spi{
+	/delete-property/ pinctrl-0;
+	/delete-property/ pinctrl-1;
+	pinctrl-0 = <&qupv3_se0_spi_active>;
+	pinctrl-1 = <&qupv3_se0_spi_sleep>, <&qupv3_se0_spi_cs_sleep>;
+};
+
+&tlmm {
+	ts_int_active {
+ 		ts_int_active: ts_int_active {
+ 			mux {
+				pins = "gpio112";
+				function = "gpio";
+ 			};
+
+ 			config {
+				pins = "gpio112";
+ 				drive-strength = <4>;
+ 				bias-pull-up;
+ 			};
+ 		};
+ 	};
+
+ 	pmx_ts_int_suspend {
+ 		ts_int_suspend: ts_int_suspend {
+ 			mux {
+				pins = "gpio112";
+ 				function = "gpio";
+ 			};
+
+ 			config {
+				pins = "gpio112";
+ 				drive-strength = <2>;
+ 				bias-pull-down;
+ 			};
+ 		};
+ 	};
+
+ 	pmx_ts_reset_active {
+ 		ts_reset_active: ts_reset_active {
+ 			mux {
+				pins = "gpio96";
+ 				function = "gpio";
+ 			};
+
+ 			config {
+				pins = "gpio96";
+ 				drive-strength = <4>;
+ 				bias-pull-up;
+ 			};
+ 		};
+ 	};
+
+ 	pmx_ts_reset_suspend {
+ 		ts_reset_suspend: ts_reset_suspend {
+ 			mux {
+				pins = "gpio96";
+ 				function = "gpio";
+ 			};
+
+ 			config {
+				pins = "gpio96";
+ 				drive-strength = <2>;
+ 				bias-pull-down;
+ 			};
+ 		};
+ 	};
+
+};
+
+&pm6125_gpios {
+         aboard_pin {
+                 hw_pins_default1:hw_pins_default1 {
+				};
+
+		aboard_pin_gpio0_sleep1:aboard_pin_gpio0_sleep1 {
+			pins = "gpio2";
+			function = "normal";
+			qcom,drive-strength = <2>;
+			bias-pull-down;
+			input-enable;
+		};
+		aboard_pin_gpio0_active1:aboard_pin_gpio0_active1 {
+			pins = "gpio2";
+			function = "normal";
+			qcom,drive-strength = <2>;
+			bias-pull-up;
+			input-enable;
+		};
+
+		aboard_pin_gpio0_idle1:aboard_pin_gpio0_idle1 {
+			pins = "gpio2";
+			function = "normal";
+			qcom,drive-strength = <2>;
+			bias-disable;
+			input-enable;
+		};
+		};
+};
+
+&qupv3_se0_i2c {
+         status = "disabled";
+};
+#include "Moscow-25695-tp-1207.dtsi"
+&qupv3_se0_spi {
+
+         status = "ok";
+         ili79505@0 {
+                  compatible = "ilitek,ili7807s";
+                  reg = <0>;
+                  chip-num = <1>;
+                  chip-name = "NF_ILI7807S";
+                  status = "ok";
+
+                  spi-max-frequency = <10000000>;    //4800000,9600000,15000000,19200000
+                  reset-gpio = <&tlmm 96 0x00>;
+                  interrupt-parent = <&tlmm>;
+                  interrupts = <112 0x0>;
+                  irq-gpio = <&tlmm 112 0x2002>;
+                  panel_type = <7 19>;
+                  touchpanel,tp-index = <0>;
+                  touchpanel,max-num-support = <10>;
+                  touchpanel,tx-rx-num = <18 32>;
+                  touchpanel,panel-coords = <2880 6280>;
+                  touchpanel,display-coords = <720 1570>;
+                  touchpanel,touchmajor-limit = <0 54>;
+                  touchpanel,button-type = <4>;
+                  touchpanel.button-TRx = <0 0>;
+                  touchpanel,irq_need_dev_resume_time = <500>;
+                  platform_support_project = <25695 25696 25697 25704>;
+                  platform_support_project_dir = <25695 25695 25695 25695>;
+                  firmware_name = "AE178TM","AE178TXD";
+                  platform_support_project_commandline = "mdss_dsi_AE178_P_7_A0030_video","mdss_dsi_AE178_P_4_A0030_video";
+                  pinctrl-names = "default", "suspend";
+                  pinctrl-0 = <&ts_int_active &ts_reset_active>;
+                  pinctrl-1 = <&ts_int_suspend &ts_reset_suspend>;
+                  //pinctrl-1 = <&ctp_ts_reset_poweroff>;
+                  //pinctrl-2 = <&ctp_ts_reset_poweron>;
+                  touchpanel,smooth-level = <255 5 4 3 2 1>;
+                  //touchpanel,smooth-level-charging = <255 10 9 8 7 6>;
+                  touchpanel,sensitive-level = <255 1 2 3 4 5>;
+                  touchpanel,single-optimized-time = <8>;
+                  incell_screen;
+                  fw_edge_limit_support;
+                  black_gesture_support;
+                  incell_aod_gesture_support;
+                  charger_pump_support;
+                  //esd_handle_support;
+                  //spurious_fingerprint_support;
+                  //lcd_trigger_fp_check;
+                  black_gesture_test_support;
+                  noflash_support;
+                  smart_gesture_support;
+                  fw_update_app_support;
+                  game_switch_support;
+                  pressure_report_support;
+                  new_set_irq_wake_support;
+                  lcd_trigger_load_tp_fw_support;
+                  fw_update_in_probe_with_headfile;
+                  health_monitor_support;
+                  snr_read_support;
+                  glove_mode_v2_support;
+                  exception_upload_support;
+                  tp_data_record_support;
+                  waterproof_support;
+                  report_rate_white_list_support;
+                  palm_to_sleep_support;
+                  diaphragm_touch_support;
+                  disable_touch_event_support;
+                  aiunit_game_info_support;
+         };
+};
+
+&tlmm {
+//#ifdef OPLUS_FEATURE_TP_BASIC
+	qupv3_se0_spi_pins: qupv3_se0_spi_pins {
+		qupv3_se0_spi_active: qupv3_se0_spi_active {
+			mux {
+				pins = "gpio0", "gpio1",
+					"gpio2", "gpio3";
+				function = "qup0";
+			};
+
+			config {
+				pins = "gpio0", "gpio1",
+					"gpio2", "gpio3";
+				drive-strength = <6>;
+				bias-disable;
+			};
+		};
+
+		qupv3_se0_spi_sleep: qupv3_se0_spi_sleep {
+			mux {
+				pins = "gpio0", "gpio1",
+					"gpio2";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio0", "gpio1",
+					"gpio2";
+				drive-strength = <6>;
+				//bias-disable;
+				bias-pull-down;
+			};
+		};
+		qupv3_se0_spi_cs_sleep: qupv3_se0_spi_cs_sleep {
+			mux {
+				pins = "gpio3";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio3";
+				drive-strength = <6>;
+				//bias-disable;
+				output-high;
+			};
+		};
+	};
+//#endif /*OPLUS_FEATURE_TP_BASIC*/
+};
+
+&soc {
+
+	devinfo {
+                 status = "disabled";
+         };
+
+         devinfo_avatar_L4 {
+                 compatible = "oplus-devinfo";
+
+                 pinctrl-names = "default", "sleep", "active", "idle";
+                 pinctrl-0 = <&hw_pins_default1>;
+                 pinctrl-1 = <&aboard_pin_gpio0_sleep1>;
+                 pinctrl-2 = <&aboard_pin_gpio0_active1>;
+                 pinctrl-3 = <&aboard_pin_gpio0_idle1>;
+                 main-sub {
+                         use_tristate_gpio;
+                         compatible = "hw-match, main-sub";
+                         aboard-gpio0 = <&pm6125_gpios 2 0>;
+                         aboard-patterns = <0 0 1 0>;    /*0[high-resistance] 1[pull-down] 2[pull-up]*/
+                         /*main board*/
+                         match-projects = <25695 25696 25697 25704>;
+                 };
+         };
+
+};
+

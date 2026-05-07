@@ -1,0 +1,12 @@
+/dts-v1/;
+/plugin/;
+#include "../bengal-audio-overlay.dtsi"
+#include "bengal-audio-overlay-common.dtsi"
+#include "moscow-25695-audio-bengal-overlay.dtsi"
+#include "moscow-25695-audio-bengal-pa-overlay.dtsi"
+
+/ {
+    model = "Qualcomm Technologies, Inc. Kalama MTP,aston";
+
+    oplus,project-id = <25695 25696 25697 25704>;
+};

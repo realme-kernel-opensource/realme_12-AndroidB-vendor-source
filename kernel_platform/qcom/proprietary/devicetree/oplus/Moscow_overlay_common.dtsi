@@ -1,0 +1,8 @@
+#include "fingerprint/uff_sm6225_Moscow.dtsi"
+#include "oplus_thermal/oplus_thermal.dtsi"
+#include "oplus_breathing/Moscow-breathing_leds.dtsi"
+#include "tp/Moscow_touchpanel.dtsi"
+
+&sdhc_1 {
+	status = "ok";
+};

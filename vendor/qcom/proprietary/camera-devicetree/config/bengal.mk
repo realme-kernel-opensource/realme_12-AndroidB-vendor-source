@@ -1,0 +1,15 @@
+dtbo-$(CONFIG_ARCH_KHAJE) := oplus/muses-khaje-camera-overlay.dtbo
+dtbo-$(CONFIG_ARCH_KHAJE) += oplus/avatarl4-khaje-camera-overlay.dtbo
+dtbo-$(CONFIG_ARCH_KHAJE) += oplus/tacoof-khaje-camera-overlay.dtbo
+dtbo-$(CONFIG_ARCH_KHAJE) += oplus/moscow-khaje-camera-overlay.dtbo
+dtbo-$(CONFIG_ARCH_KHAJE) += oplus/moscow-khaje-camera-overlay_25695.dtbo
+dtbo-$(CONFIG_ARCH_KHAJE) += oplus/moscow-khaje-camera-overlay_25698.dtbo
+dtbo-$(CONFIG_ARCH_KHAJE) += oplus/avatarb4-bengal-camera-overlay.dtbo
+dtbo-$(CONFIG_ARCH_KHAJE) += oplus/avatarb4-bengal-camera-overlay_pro.dtbo
+dtbo-$(CONFIG_ARCH_KHAJE) += oplus/avataramg-khaje-camera-overlay.dtbo
+dtbo-$(CONFIG_ARCH_KHAJE) += oplus/alphal4-bengal-camera-overlay_pro.dtbo
+dtbo-$(CONFIG_ARCH_KHAJE) += oplus/alphab4-bengal-camera-overlay.dtbo
+dtbo-$(CONFIG_ARCH_KHAJE) += oplus/alphab4-bengal-camera-overlay_pro.dtbo
+dtbo-$(CONFIG_ARCH_KHAJE) += oplus/baikalb4lx-khaje-camera-overlay.dtbo
+dtbo-$(CONFIG_ARCH_KHAJE) += oplus/baikalb4h-khaje-camera-overlay.dtbo
+dtbo-$(CONFIG_ARCH_KHAJE) += oplus/baikalb4l-khaje-camera-overlay.dtbo
